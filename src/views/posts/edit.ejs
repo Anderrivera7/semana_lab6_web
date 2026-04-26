@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar Post</title>
+</head>
+<body>
+  <h1>Editar Post</h1>
+
+  <form action="/posts/update/<%= post._id %>" method="POST">
+    <input type="text" name="title" value="<%= post.title %>" required /><br /><br />
+    <textarea name="content" required><%= post.content %></textarea><br /><br />
+    <input type="text" name="hashtags" value="<%= post.hashtags.join(', ') %>" /><br /><br />
+    <input type="text" name="imageUrl" value="<%= post.imageUrl %>" /><br /><br />
+
+    <select name="user" required>
+      <% users.forEach(user => { %>
+        <option value="<%= user._id %>" <%= user._id.toString() === post.user._id.toString() ? "selected" : "" %>>
+          <%= user.name %> <%= user.lastName %>
+        </option>
+      <% }) %>
+    </select><br /><br />
+
+    <button type="submit">Actualizar</button>
+  </form>
+</body>
+</html>
